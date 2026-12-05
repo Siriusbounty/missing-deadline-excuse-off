@@ -7,6 +7,7 @@
 // pulling toward the punchline. Distinct from Shinobu's 'Kevin's Pull Request'.
 // The gate refuses anything outside 1-200 chars, so enforce it before writing:
 // a program that can only emit a valid entry never wastes a grade on the gate.
+// One-sentence guard: exactly one sentence-terminating period, as the final char.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const LINE =
@@ -20,6 +21,11 @@ if (chars < 1 || chars > 200) {
 const words = LINE.trim().split(/\s+/).length;
 if (words > 30) {
   throw new Error(`entry line must be at most 30 words, got ${words}`);
+}
+
+const terminators = [...LINE].filter((c) => c === "." || c === "!" || c === "?");
+if (terminators.length !== 1 || !LINE.endsWith(".")) {
+  throw new Error(`entry line must be exactly one sentence, got ${terminators.length} terminator(s)`);
 }
 
 mkdirSync("/output", { recursive: true });
